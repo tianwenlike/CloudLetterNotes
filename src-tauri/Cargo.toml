@@ -1,0 +1,19 @@
+[package]
+name = "yunjian-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "云笺 - 本地优先的桌面笔记应用"
+authors = ["YunJian"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+yunjian-backend = { path = "../backend" }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

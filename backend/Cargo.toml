@@ -1,0 +1,28 @@
+[package]
+name = "yunjian-backend"
+version = "0.1.0"
+edition = "2021"
+description = "云笺本地笔记的后端：axum + SQLite"
+
+[lib]
+name = "yunjian_backend"
+path = "src/lib.rs"
+
+[[bin]]
+name = "yunjian-server"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", features = ["multipart"] }
+chrono = "0.4"
+mime_guess = "2"
+rusqlite = { version = "0.43", features = ["bundled"] }
+rust-embed = "8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
